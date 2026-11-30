@@ -11,6 +11,16 @@ dependencies {
     implementation "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
 }
 
+// Assets no classpath: Gdx.files.internal os acha mesmo rodando pela IDE (setinha verde) ou pelo jar.
+sourceSets {
+    main {
+        resources {
+            srcDir rootProject.file('assets')
+            exclude 'ranking.txt', 'salvamento.txt', '**/.gitkeep'
+        }
+    }
+}
+
 // Gdx.files.internal/local resolvem caminhos relativos à pasta assets.
 tasks.named('run') {
     workingDir = rootProject.file('assets')
@@ -29,10 +39,6 @@ tasks.register('dist', Jar) {
     dependsOn configurations.runtimeClasspath
     from {
         configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
-    }
-    // Assets na raiz do jar: Gdx.files.internal os acha pelo classpath.
-    from(rootProject.file('assets')) {
-        exclude 'ranking.txt', 'salvamento.txt', '**/.gitkeep', 'target/**'
     }
     exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'META-INF/versions/**/module-info.class', 'module-info.class'
 }
