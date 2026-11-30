@@ -57,7 +57,18 @@ O ranking e a partida salva são gravados na pasta de onde o jogo foi aberto.
 ### Pelo IntelliJ IDEA
 
 1. **File → Open** e escolha a pasta do projeto. Quando perguntar, abra como projeto **Gradle**.
-2. No painel **Gradle** (lateral direita), rode **desktop → Tasks → application → run**.
+2. No painel **Gradle** (lateral direita), rode **desktop → Tasks → application → run**, ou abra
+   `desktop/.../IniciarJogo.java` e clique na seta verde ao lado do `main`.
+
+### Ranking de exemplo
+
+O `ranking.txt` não vai para o repositório, porque o jogo o reescreve a cada partida. Para começar com 5 nomes no
+ranking (útil para demonstrar a busca), copie o exemplo antes de abrir o jogo:
+
+| Abrindo por | Linux | Windows (PowerShell) |
+| --- | --- | --- |
+| Seta verde do IntelliJ ou `java -jar` na raiz | `cp ranking-exemplo.txt ranking.txt` | `Copy-Item ranking-exemplo.txt ranking.txt` |
+| `gradlew desktop:run` | `cp ranking-exemplo.txt assets/ranking.txt` | `Copy-Item ranking-exemplo.txt assets\ranking.txt` |
 
 ## Como jogar
 

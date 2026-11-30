@@ -1,0 +1,5 @@
+Yuri;1530
+João;1420
+Maria;1180
+Carlos;1050
+Ana;960
