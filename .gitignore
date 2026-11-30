@@ -28,10 +28,6 @@ replay_pid*
 build/
 !gradle/wrapper/gradle-wrapper.jar
 
-# Maven
-target/
-!.mvn/wrapper/maven-wrapper.properties
-
 # IDEs
 .idea/
 *.iml

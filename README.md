@@ -8,8 +8,8 @@ sem usar as versões prontas do Java.
 
 ## Requisitos
 
-- **JDK 17 ou mais recente**: só isso. Gradle e Maven **não** precisam estar instalados, pois o projeto traz os
-  wrappers (`gradlew` e `mvnw`), que baixam a versão certa sozinhos na primeira execução.
+- **JDK 17 ou mais recente**: só isso. o Gradle **não** precisa estar instalado, pois o projeto traz o
+  wrapper (`gradlew`), que baixa a versão certa sozinho na primeira execução.
 - Windows ou Linux.
 
 Para conferir o Java instalado:
@@ -43,10 +43,10 @@ A primeira execução demora alguns minutos, porque baixa as dependências. As s
 Para levar o jogo para outro computador, gere um único arquivo com tudo dentro:
 
 ```bash
-./mvnw package          # Windows: .\mvnw.cmd package
+./gradlew desktop:dist          # Windows: .\gradlew.bat desktop:dist
 ```
 
-O arquivo fica em `desktop/target/CandyMatch.jar`. Em qualquer máquina com Java 17:
+O arquivo fica em `desktop/build/libs/CandyMatch.jar`. Em qualquer máquina com Java 17:
 
 ```bash
 java -jar CandyMatch.jar
